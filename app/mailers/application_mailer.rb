@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  default from: "joaofantindev@gmail.com" # só pra deixa ai memo
   layout "mailer"
 end

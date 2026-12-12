@@ -1,17 +1,14 @@
-<div id="<%= dom_id usuario %>">
-  <div>
-    <strong>Name:</strong>
-    <%= usuario.name %>
-  </div>
+<article class="glass info-card" id="<%= dom_id usuario %>">
+  <span class="card-number">USUARIO</span>
 
-  <div>
-    <strong>Idade:</strong>
-    <%= usuario.idade %>
-  </div>
+  <h2><%= usuario.name %></h2>
 
-  <div>
-    <strong>Ativo:</strong>
-    <%= usuario.ativo %>
-  </div>
+  <ul class="meta">
+    <li><strong>Idade:</strong> <%= usuario.idade %></li>
+    <li><strong>Ativo:</strong> <%= usuario.ativo %></li>
+  </ul>
 
-</div>
+  <% unless local_assigns[:detalhes] == false %>
+    <%= link_to "Ver detalhes", usuario, class: "button secondary card-link" %>
+  <% end %>
+</article>

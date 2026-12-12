@@ -1,12 +1,18 @@
 <% content_for :title, "Editing product" %>
 
-<h1>Editing product</h1>
+<section class="hero glass">
+  <span class="tag">EDIT / PRODUCT</span>
 
-<%= render "form", product: @product %>
+  <h1>Editing product</h1>
 
-<br>
+  <p>Atualize as informações do produto abaixo.</p>
+</section>
 
-<div>
-  <%= link_to "Show this product", @product %> |
-  <%= link_to "Back to products", products_path %>
+<section class="panel glass">
+  <%= render "form", product: @product %>
+</section>
+
+<div class="actions">
+  <%= link_to "Show this product", @product, class: "button secondary" %>
+  <%= link_to "Back to products", products_path, class: "button secondary" %>
 </div>

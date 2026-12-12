@@ -1,10 +1,23 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Product" %>
 
-<%= render @product %>
+<section class="hero glass">
+  <span class="tag">DETAIL / PRODUCT</span>
 
-<div>
-  <%= link_to "Edit this product", edit_product_path(@product) %> |
-  <%= link_to "Back to products", products_path %>
+  <h1><%= @product.name %></h1>
 
-  <%= button_to "Destroy this product", @product, method: :delete %>
+  <p>Informações completas do produto selecionado.</p>
+</section>
+
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<section class="info-grid single">
+  <%= render @product, detalhes: false %>
+</section>
+
+<div class="actions">
+  <%= link_to "Edit this product", edit_product_path(@product), class: "button primary" %>
+  <%= link_to "Back to products", products_path, class: "button secondary" %>
+  <%= button_to "Destroy this product", @product, method: :delete, class: "button danger", form_class: "inline-form" %>
 </div>

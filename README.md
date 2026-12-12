@@ -26,3 +26,14 @@ Things you may want to cover:
 ---
 
 só testando umas coisas
+
+fluxo git:
+
+```bash
+git switch -c feature/login   # cria e entra na branch
+git add . && git commit -m "feat: tela de login"
+git switch main               # volta para a branch principal
+git merge feature/login       # mescla as alterações
+git branch -d feature/login   # remove a branch já mesclada   
+```
+

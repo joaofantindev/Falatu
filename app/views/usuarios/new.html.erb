@@ -1,11 +1,17 @@
 <% content_for :title, "New usuario" %>
 
-<h1>New usuario</h1>
+<section class="hero glass">
+  <span class="tag">CREATE / USUARIO</span>
 
-<%= render "form", usuario: @usuario %>
+  <h1>New usuario</h1>
 
-<br>
+  <p>Preencha os campos abaixo para cadastrar um novo usuario.</p>
+</section>
 
-<div>
-  <%= link_to "Back to usuarios", usuarios_path %>
+<section class="panel glass">
+  <%= render "form", usuario: @usuario %>
+</section>
+
+<div class="actions">
+  <%= link_to "Back to usuarios", usuarios_path, class: "button secondary" %>
 </div>

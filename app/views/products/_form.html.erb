@@ -1,6 +1,6 @@
-<%= form_with(model: product) do |form| %>
+<%= form_with(model: product, class: "form") do |form| %>
   <% if product.errors.any? %>
-    <div style="color: red">
+    <div class="error-box">
       <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
 
       <ul>
@@ -11,22 +11,22 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
+  <div class="field">
+    <%= form.label :name %>
     <%= form.text_field :name %>
   </div>
 
-  <div>
-    <%= form.label :price, style: "display: block" %>
+  <div class="field">
+    <%= form.label :price %>
     <%= form.text_field :price %>
   </div>
 
-  <div>
-    <%= form.label :active, style: "display: block" %>
+  <div class="field field-check">
     <%= form.checkbox :active %>
+    <%= form.label :active %>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="form-actions">
+    <%= form.submit class: "button primary" %>
   </div>
 <% end %>

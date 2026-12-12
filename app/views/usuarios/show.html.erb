@@ -1,10 +1,23 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Usuario" %>
 
-<%= render @usuario %>
+<section class="hero glass">
+  <span class="tag">DETAIL / USUARIO</span>
 
-<div>
-  <%= link_to "Edit this usuario", edit_usuario_path(@usuario) %> |
-  <%= link_to "Back to usuarios", usuarios_path %>
+  <h1><%= @usuario.name %></h1>
 
-  <%= button_to "Destroy this usuario", @usuario, method: :delete %>
+  <p>Informações completas do usuario selecionado.</p>
+</section>
+
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<section class="info-grid single">
+  <%= render @usuario, detalhes: false %>
+</section>
+
+<div class="actions">
+  <%= link_to "Edit this usuario", edit_usuario_path(@usuario), class: "button primary" %>
+  <%= link_to "Back to usuarios", usuarios_path, class: "button secondary" %>
+  <%= button_to "Destroy this usuario", @usuario, method: :delete, class: "button danger", form_class: "inline-form" %>
 </div>

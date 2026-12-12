@@ -1,16 +1,29 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Usuarios" %>
 
-<h1>Usuarios</h1>
+<section class="hero glass">
+  <span class="tag">COLLECTION / USUARIOS</span>
 
-<div id="usuarios">
-  <% @usuarios.each do |usuario| %>
-    <%= render usuario %>
-    <p>
-      <%= link_to "Show this usuario", usuario %>
-    </p>
-  <% end %>
-</div>
+  <h1>Usuarios</h1>
 
-<%= link_to "New usuario", new_usuario_path %>
+  <p>Gerencie os usuarios cadastrados na aplicação.</p>
+
+  <div class="actions">
+    <%= link_to "New usuario", new_usuario_path, class: "button primary" %>
+  </div>
+</section>
+
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<% if @usuarios.any? %>
+  <section class="info-grid">
+    <% @usuarios.each do |usuario| %>
+      <%= render usuario %>
+    <% end %>
+  </section>
+<% else %>
+  <section class="glass empty">
+    Nenhum usuario cadastrado ainda.
+  </section>
+<% end %>

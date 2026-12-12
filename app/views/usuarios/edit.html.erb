@@ -1,12 +1,18 @@
 <% content_for :title, "Editing usuario" %>
 
-<h1>Editing usuario</h1>
+<section class="hero glass">
+  <span class="tag">EDIT / USUARIO</span>
 
-<%= render "form", usuario: @usuario %>
+  <h1>Editing usuario</h1>
 
-<br>
+  <p>Atualize as informações do usuario abaixo.</p>
+</section>
 
-<div>
-  <%= link_to "Show this usuario", @usuario %> |
-  <%= link_to "Back to usuarios", usuarios_path %>
+<section class="panel glass">
+  <%= render "form", usuario: @usuario %>
+</section>
+
+<div class="actions">
+  <%= link_to "Show this usuario", @usuario, class: "button secondary" %>
+  <%= link_to "Back to usuarios", usuarios_path, class: "button secondary" %>
 </div>

@@ -1,17 +1,14 @@
-<div id="<%= dom_id product %>">
-  <div>
-    <strong>Name:</strong>
-    <%= product.name %>
-  </div>
+<article class="glass info-card" id="<%= dom_id product %>">
+  <span class="card-number">PRODUCT</span>
 
-  <div>
-    <strong>Price:</strong>
-    <%= product.price %>
-  </div>
+  <h2><%= product.name %></h2>
 
-  <div>
-    <strong>Active:</strong>
-    <%= product.active %>
-  </div>
+  <ul class="meta">
+    <li><strong>Price:</strong> <%= product.price %></li>
+    <li><strong>Active:</strong> <%= product.active %></li>
+  </ul>
 
-</div>
+  <% unless local_assigns[:detalhes] == false %>
+    <%= link_to "Ver detalhes", product, class: "button secondary card-link" %>
+  <% end %>
+</article>
